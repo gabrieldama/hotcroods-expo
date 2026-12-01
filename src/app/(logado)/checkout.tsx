@@ -5,15 +5,22 @@ import { itensDoCarrinho, limparCarrinho, totalDoCarrinho } from "@/data/carrinh
 import { pegarUsuario } from "@/data/sessao";
 import { criarPedido, formatarPreco } from "@/services/api";
 import { router } from "expo-router";
-import { Alert, FlatList, StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 
 export default function Checkout() {
   const itens = itensDoCarrinho();
+  const [erro, setErro] = useState("");
 
   async function finalizar() {
+    setErro("");
     const usuario = pegarUsuario();
     if (!usuario) {
-      Alert.alert("Atenção", "Faça login antes de pedir.");
+      setErro("Faça login antes de pedir.");
+      return;
+    }
+    if (itens.length === 0) {
+      setErro("Seu carrinho está vazio.");
       return;
     }
     try {
@@ -22,8 +29,13 @@ export default function Checkout() {
       limparCarrinho();
       router.dismissAll();
       router.replace("/pedidos");
-    } catch (erro) {
-      Alert.alert("Erro", "Não foi possível finalizar o pedido.");
+    } catch (e) {
+      const mensagem = (e as Error).message;
+      if (mensagem.startsWith("Erro")) {
+        setErro("Não foi possível fazer o pedido. Tente novamente.");
+      } else {
+        setErro(mensagem);
+      }
     }
   }
 
@@ -48,6 +60,8 @@ export default function Checkout() {
         <Text style={s.total}>Total</Text>
         <Text style={s.total}>{formatarPreco(totalDoCarrinho())}</Text>
       </View>
+
+      {erro !== "" && <Text style={s.erro}>{erro}</Text>}
 
       <Botao texto="Finalizar pedido" onPress={finalizar} />
     </View>
@@ -76,4 +90,10 @@ const s = StyleSheet.create({
     marginBottom: 20,
   },
   total: { fontSize: 15, color: paleta.textoPreco },
+  erro: {
+    color: paleta.vermelho,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 12,
+  },
 });
