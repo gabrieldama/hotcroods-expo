@@ -18,7 +18,7 @@ export default function Cadastro() {
       return;
     }
     try {
-      await cadastrar(nome, cpf, email, senha); // POST /usuario
+      await cadastrar(nome, cpf, email, senha);
       Alert.alert("Pronto!", "Conta criada. Agora faça login.");
       router.replace("/login");
     } catch (erro) {

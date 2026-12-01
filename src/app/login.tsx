@@ -17,8 +17,8 @@ export default function Login() {
       return;
     }
     try {
-      const usuario = await login(email, senha); // POST /usuario/login
-      salvarUsuario(usuario);                     // guarda quem entrou
+      const usuario = await login(email, senha);
+      salvarUsuario(usuario);
       router.replace("/inicio");
     } catch (erro) {
       Alert.alert("Erro", String((erro as Error).message));

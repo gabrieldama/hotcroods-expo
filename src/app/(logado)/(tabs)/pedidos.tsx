@@ -9,13 +9,12 @@ export default function Pedidos() {
   const [pedidos, setPedidos] = useState<Usuario["pedidos"]>([]);
   const [carregando, setCarregando] = useState(true);
 
-  // Toda vez que a aba abrir, busca os pedidos do usuário na API
   useFocusEffect(
     useCallback(() => {
       const usuario = pegarUsuario();
       if (!usuario) return;
       setCarregando(true);
-      buscarUsuario(usuario.id) // GET /usuario/{id} (os pedidos vêm junto)
+      buscarUsuario(usuario.id)
         .then((u) => setPedidos(u.pedidos))
         .catch(() => setPedidos([]))
         .finally(() => setCarregando(false));

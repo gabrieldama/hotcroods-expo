@@ -5,7 +5,6 @@ import { useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
-// Igual ao detalhes.tsx do SenaiFlix: pega o id e busca na API
 export default function MeuPedido() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const [pedido, setPedido] = useState<Pedido | null>(null);
@@ -43,7 +42,6 @@ export default function MeuPedido() {
     );
   }
 
-  // A API não manda o total: somamos os valores
   let total = 0;
   for (const item of pedido.produtos) total += precoDe(item.nome) * item.quantidade;
 

@@ -16,7 +16,7 @@ export default function EsqueciSenha() {
       return;
     }
     try {
-      await esqueceuSenha(email, novaSenha); // PUT /usuario/esqueceu-senha
+      await esqueceuSenha(email, novaSenha);
       Alert.alert("Pronto!", "Senha alterada.");
       router.back();
     } catch (erro) {

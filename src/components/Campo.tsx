@@ -7,10 +7,8 @@ import {
   View,
 } from "react-native";
 
-// TextInputProps = aceita tudo que um TextInput aceita (value, onChangeText, placeholder...)
 type Props = TextInputProps & { rotulo?: string };
 
-// Campo de texto com título em cima
 export function Campo({ rotulo, ...props }: Props) {
   return (
     <View style={s.grupo}>

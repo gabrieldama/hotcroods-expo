@@ -17,9 +17,8 @@ export default function Checkout() {
       return;
     }
     try {
-      // A API espera: { usuarioId, produtos: [{ nome, quantidade }] }
       const produtos = itens.map((i) => ({ nome: i.produto.nome, quantidade: i.quantidade }));
-      await criarPedido(usuario.id, produtos); // POST /pedido
+      await criarPedido(usuario.id, produtos);
       limparCarrinho();
       router.dismissAll();
       router.replace("/pedidos");

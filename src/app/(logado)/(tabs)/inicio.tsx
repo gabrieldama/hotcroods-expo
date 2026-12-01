@@ -33,7 +33,6 @@ export default function Inicio() {
   const redesenhar = () => setAtualizar((n) => n + 1);
   useFocusEffect(useCallback(() => redesenhar(), []));
 
-  // Busca na API sempre que a categoria mudar
   useEffect(() => {
     setCarregando(true);
     setErro(false);
@@ -43,7 +42,6 @@ export default function Inicio() {
       .finally(() => setCarregando(false));
   }, [categoria]);
 
-  // A busca por texto é feita aqui mesmo, na lista que já veio
   const lista = produtos.filter(
     (p) => p.disponivel && p.nome.toLowerCase().includes(busca.toLowerCase()),
   );

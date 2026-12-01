@@ -1,7 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { paleta } from '@/constants/paleta';
 
-// Etiqueta verde (Finalizado) ou amarela (Em andamento)
 export function StatusChip({ status }: { status: string }) {
   const cor = status === 'Finalizado' ? paleta.verde : paleta.amarelo;
   return (

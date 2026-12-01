@@ -9,11 +9,10 @@ import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "rea
 
 export default function Perfil() {
   const usuario = pegarUsuario();
-  // Começa com os dados que vieram do login
   const [nome, setNome] = useState(usuario?.nome ?? "");
   const [email, setEmail] = useState(usuario?.email ?? "");
-  const [cpf, setCpf] = useState(""); // a API não devolve o CPF
-  const [senha, setSenha] = useState(""); // nem a senha
+  const [cpf, setCpf] = useState("");
+  const [senha, setSenha] = useState("");
 
   async function salvar() {
     if (!usuario) return;
@@ -22,7 +21,7 @@ export default function Perfil() {
       return;
     }
     try {
-      const atualizado = await atualizarUsuario(usuario.id, nome, cpf, email, senha); // PUT /usuario/{id}
+      const atualizado = await atualizarUsuario(usuario.id, nome, cpf, email, senha);
       salvarUsuario({ ...usuario, ...atualizado });
       Alert.alert("Perfil", "Dados salvos!");
     } catch (erro) {
