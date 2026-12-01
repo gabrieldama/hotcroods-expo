@@ -167,9 +167,9 @@ const s = StyleSheet.create({
   },
   item: { flexDirection: "row", alignItems: "center", paddingVertical: 9 },
   foto: {
-    width: 34,
-    height: 26,
-    borderRadius: 2,
+    width: 64,
+    height: 64,
+    borderRadius: 10,
     backgroundColor: paleta.vermelho,
     marginRight: 10,
   },
