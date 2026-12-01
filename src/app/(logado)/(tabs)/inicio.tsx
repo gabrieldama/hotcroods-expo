@@ -52,7 +52,7 @@ export default function Inicio() {
     <View style={s.tela}>
       <View style={s.marca}>
         <Image
-          source={require("../../../assets/images/logo-auth.png")}
+          source={require("../../../../assets/images/logo-auth.png")}
           style={s.logo}
           resizeMode="contain"
         />
