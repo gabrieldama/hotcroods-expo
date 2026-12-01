@@ -5,9 +5,12 @@ type Props = {
   quantidade: number;
   aoAumentar: () => void;
   aoDiminuir: () => void;
+  limite?: number;
 };
 
-export function Contador({ quantidade, aoAumentar, aoDiminuir }: Props) {
+export function Contador({ quantidade, aoAumentar, aoDiminuir, limite }: Props) {
+  const noLimite = limite !== undefined && quantidade >= limite;
+
   return (
     <View style={s.linha}>
       <TouchableOpacity
@@ -18,8 +21,9 @@ export function Contador({ quantidade, aoAumentar, aoDiminuir }: Props) {
       </TouchableOpacity>
       <Text style={s.numero}>{quantidade}</Text>
       <TouchableOpacity
-        style={[s.bola, { backgroundColor: paleta.vermelho }]}
+        style={[s.bola, { backgroundColor: noLimite ? paleta.bordaCampo : paleta.vermelho }]}
         onPress={aoAumentar}
+        disabled={noLimite}
       >
         <Text style={s.sinal}>+</Text>
       </TouchableOpacity>

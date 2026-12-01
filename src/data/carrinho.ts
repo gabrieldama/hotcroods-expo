@@ -7,6 +7,7 @@ export function quantidade(id: number) {
 }
 
 export function aumentar(produto: Produto) {
+  if (quantidade(produto.id) >= produto.quantidade) return;
   carrinho[produto.id] = { produto, quantidade: quantidade(produto.id) + 1 };
 }
 

@@ -30,6 +30,7 @@ export default function Carrinho() {
               <Text style={s.nome}>{item.produto.nome}</Text>
               <View style={s.linha}>
                 <Contador
+                  limite={item.produto.quantidade}
                   quantidade={item.quantidade}
                   aoAumentar={() => {
                     aumentar(item.produto);

@@ -43,7 +43,7 @@ export default function Inicio() {
   }, [categoria]);
 
   const lista = produtos.filter(
-    (p) => p.disponivel && p.nome.toLowerCase().includes(busca.toLowerCase()),
+    (p) => p.disponivel && p.quantidade > 0 && p.nome.toLowerCase().includes(busca.toLowerCase()),
   );
 
   return (
@@ -104,6 +104,7 @@ export default function Inicio() {
                 <Text style={s.nome}>{item.nome}</Text>
                 <Text style={s.preco}>{formatarPreco(item.valor)}</Text>
                 <Contador
+                  limite={item.quantidade}
                   quantidade={quantidade(item.id)}
                   aoAumentar={() => {
                     aumentar(item);
