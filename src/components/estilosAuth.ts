@@ -8,7 +8,7 @@ export const estilosAuth = StyleSheet.create({
     padding: 39,
     backgroundColor: paleta.fundo,
   },
-  logo: { width: 157, height: 154, alignSelf: "center" },
+  logo: { width: 150, height: 150, alignSelf: "center" },
   titulo: {
     fontSize: 32,
     fontWeight: "bold",

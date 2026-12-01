@@ -27,7 +27,11 @@ export default function Login() {
 
   return (
     <ScrollView contentContainerStyle={s.tela}>
-      <Image source={require("../../assets/images/logo.png")} style={s.logo} />
+      <Image
+        source={require("../../assets/images/logo-auth.png")}
+        style={s.logo}
+        resizeMode="contain"
+      />
       <Text style={s.titulo}>Bem-vindo{"\n"}de volta!</Text>
 
       <Campo

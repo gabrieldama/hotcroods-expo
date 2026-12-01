@@ -26,7 +26,11 @@ export default function EsqueciSenha() {
 
   return (
     <ScrollView contentContainerStyle={s.tela}>
-      <Image source={require("../../assets/images/logo.png")} style={s.logo} />
+      <Image
+        source={require("../../assets/images/logo-auth.png")}
+        style={s.logo}
+        resizeMode="contain"
+      />
       <Text style={s.titulo}>Esqueceu{"\n"}Senha</Text>
 
       <Campo

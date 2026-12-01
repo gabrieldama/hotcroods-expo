@@ -28,7 +28,11 @@ export default function Cadastro() {
 
   return (
     <ScrollView contentContainerStyle={s.tela}>
-      <Image source={require("../../assets/images/logo.png")} style={s.logo} />
+      <Image
+        source={require("../../assets/images/logo-auth.png")}
+        style={s.logo}
+        resizeMode="contain"
+      />
       <Text style={s.titulo}>Crie sua conta</Text>
 
       <Campo placeholder="Digite seu Nome" value={nome} onChangeText={setNome} />

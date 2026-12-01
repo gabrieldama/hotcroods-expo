@@ -13,7 +13,7 @@ export function Botao({ texto, onPress, escuro, style }: Props) {
     <TouchableOpacity
       style={[
         s.botao,
-        { backgroundColor: escuro ? paleta.escuro : paleta.vermelho },
+        { backgroundColor: escuro ? paleta.escuro : paleta.azul },
         style,
       ]}
       onPress={onPress}
