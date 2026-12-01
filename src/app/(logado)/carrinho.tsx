@@ -9,10 +9,8 @@ import { useState } from "react";
 import { FlatList, Image, StyleSheet, Text, View } from "react-native";
 
 export default function Carrinho() {
-  const [, setAtualizar] = useState(0);
-  const redesenhar = () => setAtualizar((n) => n + 1);
-
-  const itens = itensDoCarrinho();
+  const [itens, setItens] = useState(itensDoCarrinho());
+  const redesenhar = () => setItens(itensDoCarrinho());
 
   return (
     <View style={s.tela}>

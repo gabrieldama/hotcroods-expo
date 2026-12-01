@@ -15,7 +15,7 @@ export function diminuir(produto: Produto) {
   if (quantidade(produto.id) <= 1) {
     delete carrinho[produto.id];
   } else {
-    carrinho[produto.id].quantidade -= 1;
+    carrinho[produto.id] = { produto, quantidade: quantidade(produto.id) - 1 };
   }
 }
 
