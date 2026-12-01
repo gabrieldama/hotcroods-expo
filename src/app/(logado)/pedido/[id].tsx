@@ -1,6 +1,6 @@
 import { Cabecalho } from "@/components/Cabecalho";
 import { paleta } from "@/constants/paleta";
-import { buscarPedido, formatarPreco, Pedido } from "@/services/api";
+import { buscarPedido, formatarPreco, listarProdutos, Pedido, Produto } from "@/services/api";
 import { useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
@@ -9,14 +9,22 @@ import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 export default function MeuPedido() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const [pedido, setPedido] = useState<Pedido | null>(null);
+  const [produtos, setProdutos] = useState<Produto[]>([]);
   const [carregando, setCarregando] = useState(true);
 
   useEffect(() => {
-    buscarPedido(id) // GET /pedido/{id}
-      .then(setPedido)
+    Promise.all([buscarPedido(id), listarProdutos("Todos")])
+      .then(([p, lista]) => {
+        setPedido(p);
+        setProdutos(lista);
+      })
       .catch(() => setPedido(null))
       .finally(() => setCarregando(false));
   }, [id]);
+
+  function precoDe(nome: string) {
+    return produtos.find((p) => p.nome === nome)?.valor ?? 0;
+  }
 
   if (carregando) {
     return (
@@ -37,17 +45,19 @@ export default function MeuPedido() {
 
   // A API não manda o total: somamos os valores
   let total = 0;
-  for (const p of pedido.produtos) total += p.valor;
+  for (const item of pedido.produtos) total += precoDe(item.nome) * item.quantidade;
 
   return (
     <View style={s.tela}>
       <Cabecalho titulo="Meu pedido" />
 
       <View style={s.lista}>
-        {pedido.produtos.map((p, i) => (
+        {pedido.produtos.map((item, i) => (
           <View key={i} style={s.item}>
-            <Text style={s.nome}>{p.nome}</Text>
-            <Text style={s.preco}>{formatarPreco(p.valor)}</Text>
+            <Text style={s.nome}>
+              {item.quantidade}x {item.nome}
+            </Text>
+            <Text style={s.preco}>{formatarPreco(precoDe(item.nome) * item.quantidade)}</Text>
           </View>
         ))}
       </View>

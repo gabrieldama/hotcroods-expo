@@ -19,9 +19,11 @@ export type Usuario = {
   pedidos: { id: number; produtos: Produto[] }[];
 };
 
+export type ItemPedido = { nome: string; quantidade: number };
+
 export type Pedido = {
   id: number;
-  produtos: Produto[];
+  produtos: ItemPedido[];
   usuarioID: number;
 };
 
