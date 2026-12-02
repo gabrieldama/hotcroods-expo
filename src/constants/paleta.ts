@@ -9,6 +9,4 @@ export const paleta = {
   cinza: "#9AA1AB",
   cinzaClaro: "#EFEFEF",
   textoPreco: "#4D4C4C",
-  verde: "#63DB6B",
-  amarelo: "#FFF838",
 };
