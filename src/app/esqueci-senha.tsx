@@ -4,7 +4,8 @@ import { estilosAuth as s } from "@/components/estilosAuth";
 import { esqueceuSenha } from "@/services/api";
 import { Link, router } from "expo-router";
 import { useState } from "react";
-import { Alert, Image, ScrollView, Text } from "react-native";
+import { Image, ScrollView, Text } from "react-native";
+import { toast } from "sonner-native";
 
 export default function EsqueciSenha() {
   const [email, setEmail] = useState("");
@@ -12,15 +13,15 @@ export default function EsqueciSenha() {
 
   async function salvar() {
     if (!email || !novaSenha) {
-      Alert.alert("Atenção", "Preencha e-mail e nova senha.");
+      toast.warning("Preencha e-mail e nova senha.");
       return;
     }
     try {
       await esqueceuSenha(email, novaSenha);
-      Alert.alert("Pronto!", "Senha alterada.");
+      toast.success("Senha alterada.");
       router.back();
     } catch (erro) {
-      Alert.alert("Erro", "E-mail não encontrado.");
+      toast.error("E-mail não encontrado.");
     }
   }
 

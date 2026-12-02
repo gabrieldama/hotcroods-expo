@@ -5,36 +5,35 @@ import { itensDoCarrinho, limparCarrinho, totalDoCarrinho } from "@/data/carrinh
 import { pegarUsuario } from "@/data/sessao";
 import { criarPedido, formatarPreco } from "@/services/api";
 import { router } from "expo-router";
-import { useState } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
+import { toast } from "sonner-native";
 
 export default function Checkout() {
   const itens = itensDoCarrinho();
-  const [erro, setErro] = useState("");
 
   async function finalizar() {
-    setErro("");
     const usuario = pegarUsuario();
     if (!usuario) {
-      setErro("Faça login antes de pedir.");
+      toast.warning("Faça login antes de pedir.");
       return;
     }
     if (itens.length === 0) {
-      setErro("Seu carrinho está vazio.");
+      toast.warning("Seu carrinho está vazio.");
       return;
     }
     try {
       const produtos = itens.map((i) => ({ nome: i.produto.nome, quantidade: i.quantidade }));
       await criarPedido(usuario.id, produtos);
       limparCarrinho();
+      toast.success("Pedido realizado!");
       router.dismissAll();
       router.replace("/pedidos");
     } catch (e) {
       const mensagem = (e as Error).message;
       if (mensagem.startsWith("Erro")) {
-        setErro("Não foi possível fazer o pedido. Tente novamente.");
+        toast.error("Não foi possível fazer o pedido. Tente novamente.");
       } else {
-        setErro(mensagem);
+        toast.error(mensagem);
       }
     }
   }
@@ -60,8 +59,6 @@ export default function Checkout() {
         <Text style={s.total}>Total</Text>
         <Text style={s.total}>{formatarPreco(totalDoCarrinho())}</Text>
       </View>
-
-      {erro !== "" && <Text style={s.erro}>{erro}</Text>}
 
       <Botao texto="Finalizar pedido" onPress={finalizar} />
     </View>
@@ -90,10 +87,4 @@ const s = StyleSheet.create({
     marginBottom: 20,
   },
   total: { fontSize: 15, color: paleta.textoPreco },
-  erro: {
-    color: paleta.vermelho,
-    fontWeight: "bold",
-    textAlign: "center",
-    marginBottom: 12,
-  },
 });

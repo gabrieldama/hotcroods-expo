@@ -4,6 +4,7 @@ import { buscarUsuario, Usuario } from "@/services/api";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { toast } from "sonner-native";
 
 export default function Pedidos() {
   const [pedidos, setPedidos] = useState<Usuario["pedidos"]>([]);
@@ -16,7 +17,10 @@ export default function Pedidos() {
       setCarregando(true);
       buscarUsuario(usuario.id)
         .then((u) => setPedidos(u.pedidos))
-        .catch(() => setPedidos([]))
+        .catch(() => {
+          setPedidos([]);
+          toast.error("Não foi possível carregar os pedidos.");
+        })
         .finally(() => setCarregando(false));
     }, []),
   );

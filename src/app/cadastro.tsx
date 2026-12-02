@@ -4,7 +4,8 @@ import { estilosAuth as s } from "@/components/estilosAuth";
 import { cadastrar } from "@/services/api";
 import { Link, router } from "expo-router";
 import { useState } from "react";
-import { Alert, Image, ScrollView, Text } from "react-native";
+import { Image, ScrollView, Text } from "react-native";
+import { toast } from "sonner-native";
 
 export default function Cadastro() {
   const [nome, setNome] = useState("");
@@ -14,15 +15,15 @@ export default function Cadastro() {
 
   async function criarConta() {
     if (!nome || !email || !cpf || !senha) {
-      Alert.alert("Atenção", "Preencha todos os campos.");
+      toast.warning("Preencha todos os campos.");
       return;
     }
     try {
       await cadastrar(nome, cpf, email, senha);
-      Alert.alert("Pronto!", "Conta criada. Agora faça login.");
+      toast.success("Conta criada. Agora faça login.");
       router.replace("/login");
     } catch (erro) {
-      Alert.alert("Erro", "Não foi possível criar a conta. CPF ou e-mail já usados?");
+      toast.error("Não foi possível criar a conta. CPF ou e-mail já usados?");
     }
   }
 

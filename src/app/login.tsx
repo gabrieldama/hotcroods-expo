@@ -6,16 +6,15 @@ import { login } from "@/services/api";
 import { Link, router } from "expo-router";
 import { useState } from "react";
 import { Image, ScrollView, Text } from "react-native";
+import { toast } from "sonner-native";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
-  const [erro, setErro] = useState("");
 
   async function entrar() {
-    setErro("");
     if (!email || !senha) {
-      setErro("Preencha e-mail e senha.");
+      toast.warning("Preencha e-mail e senha.");
       return;
     }
     try {
@@ -23,7 +22,7 @@ export default function Login() {
       salvarUsuario(usuario);
       router.replace("/inicio");
     } catch (e) {
-      setErro("E-mail ou senha inválidos.");
+      toast.error("E-mail ou senha inválidos.");
     }
   }
 
@@ -55,8 +54,6 @@ export default function Login() {
       <Link href="/esqueci-senha" style={s.esqueci}>
         Esqueci minha senha
       </Link>
-
-      {erro !== "" && <Text style={s.erro}>{erro}</Text>}
 
       <Botao texto="Entrar" onPress={entrar} />
 

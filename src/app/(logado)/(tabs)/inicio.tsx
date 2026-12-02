@@ -19,6 +19,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { toast } from "sonner-native";
 
 const CATEGORIAS = ["Todos", "Salgados", "Bebidas", "Doces"];
 
@@ -38,7 +39,10 @@ export default function Inicio() {
     setErro(false);
     listarProdutos(categoria)
       .then(setProdutos)
-      .catch(() => setErro(true))
+      .catch(() => {
+        setErro(true);
+        toast.error("Não foi possível carregar os produtos.");
+      })
       .finally(() => setCarregando(false));
   }, [categoria]);
 

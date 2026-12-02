@@ -5,7 +5,8 @@ import { pegarUsuario, salvarUsuario } from "@/data/sessao";
 import { atualizarUsuario } from "@/services/api";
 import { router } from "expo-router";
 import { useState } from "react";
-import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { toast } from "sonner-native";
 
 export default function Perfil() {
   const usuario = pegarUsuario();
@@ -17,15 +18,15 @@ export default function Perfil() {
   async function salvar() {
     if (!usuario) return;
     if (!nome || !email || !cpf || !senha) {
-      Alert.alert("Atenção", "Preencha todos os campos (a API exige CPF e senha).");
+      toast.warning("Preencha todos os campos (a API exige CPF e senha).");
       return;
     }
     try {
       const atualizado = await atualizarUsuario(usuario.id, nome, cpf, email, senha);
       salvarUsuario({ ...usuario, ...atualizado });
-      Alert.alert("Perfil", "Dados salvos!");
+      toast.success("Dados salvos!");
     } catch (erro) {
-      Alert.alert("Erro", "Não foi possível salvar.");
+      toast.error("Não foi possível salvar.");
     }
   }
 

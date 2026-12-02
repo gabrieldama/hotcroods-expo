@@ -4,6 +4,7 @@ import { buscarPedido, formatarPreco, listarProdutos, Pedido, Produto } from "@/
 import { useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { toast } from "sonner-native";
 
 export default function MeuPedido() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -17,7 +18,10 @@ export default function MeuPedido() {
         setPedido(p);
         setProdutos(lista);
       })
-      .catch(() => setPedido(null))
+      .catch(() => {
+        setPedido(null);
+        toast.error("Não foi possível carregar o pedido.");
+      })
       .finally(() => setCarregando(false));
   }, [id]);
 

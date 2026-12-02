@@ -23,12 +23,6 @@ export const estilosAuth = StyleSheet.create({
     textAlign: "center",
   },
   link: { color: paleta.vermelho, fontWeight: "900" },
-  erro: {
-    color: paleta.vermelho,
-    fontWeight: "bold",
-    textAlign: "center",
-    marginBottom: 12,
-  },
   esqueci: {
     color: paleta.vermelho,
     fontSize: 12,
