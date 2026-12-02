@@ -1,6 +1,6 @@
 import { Cabecalho } from "@/components/Cabecalho";
 import { paleta } from "@/constants/paleta";
-import { buscarPedido, formatarPreco, listarProdutos, Pedido, Produto } from "@/services/api";
+import { buscarPedido, formatarData, formatarPreco, listarProdutos, Pedido, Produto } from "@/services/api";
 import { useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
@@ -46,12 +46,15 @@ export default function MeuPedido() {
     );
   }
 
-  let total = 0;
-  for (const item of pedido.produtos) total += precoDe(item.nome) * item.quantidade;
+  let total = pedido.valorTotal ?? 0;
+  if (pedido.valorTotal === null) {
+    for (const item of pedido.produtos) total += precoDe(item.nome) * item.quantidade;
+  }
 
   return (
     <View style={s.tela}>
       <Cabecalho titulo="Meu pedido" />
+      <Text style={s.data}>Feito em {formatarData(pedido.dataPedido)}</Text>
 
       <View style={s.lista}>
         {pedido.produtos.map((item, i) => (
@@ -94,6 +97,7 @@ const s = StyleSheet.create({
     marginTop: "auto",
     marginBottom: 20,
   },
+  data: { fontSize: 14, color: paleta.textoPreco, marginTop: -12, marginBottom: 16 },
   totalRotulo: { fontSize: 15, color: paleta.textoPreco },
   totalValor: { fontSize: 24, color: paleta.textoPreco },
 });

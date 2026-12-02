@@ -1,13 +1,13 @@
 import { paleta } from "@/constants/paleta";
 import { pegarUsuario } from "@/data/sessao";
-import { buscarUsuario, Usuario } from "@/services/api";
+import { formatarData, formatarPreco, listarPedidos, Pedido } from "@/services/api";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { toast } from "sonner-native";
 
 export default function Pedidos() {
-  const [pedidos, setPedidos] = useState<Usuario["pedidos"]>([]);
+  const [pedidos, setPedidos] = useState<Pedido[]>([]);
   const [carregando, setCarregando] = useState(true);
 
   useFocusEffect(
@@ -15,8 +15,8 @@ export default function Pedidos() {
       const usuario = pegarUsuario();
       if (!usuario) return;
       setCarregando(true);
-      buscarUsuario(usuario.id)
-        .then((u) => setPedidos(u.pedidos))
+      listarPedidos()
+        .then((lista) => setPedidos(lista.filter((p) => p.usuarioID === usuario.id).reverse()))
         .catch(() => {
           setPedidos([]);
           toast.error("Não foi possível carregar os pedidos.");
@@ -50,8 +50,13 @@ export default function Pedidos() {
                 router.push({ pathname: "/pedido/[id]", params: { id: String(item.id) } })
               }
             >
-              <Text style={s.texto}>Pedido</Text>
-              <Text style={s.id}>Id: {String(item.id).padStart(3, "0")}</Text>
+              <View style={s.linha}>
+                <Text style={s.texto}>Pedido {String(item.id).padStart(3, "0")}</Text>
+                {item.valorTotal !== null && (
+                  <Text style={s.texto}>{formatarPreco(item.valorTotal)}</Text>
+                )}
+              </View>
+              <Text style={s.data}>{formatarData(item.dataPedido)}</Text>
             </TouchableOpacity>
           )}
         />
@@ -65,5 +70,6 @@ const s = StyleSheet.create({
   titulo: { fontSize: 20, fontWeight: "bold", marginBottom: 24 },
   caixa: { backgroundColor: paleta.branco, borderRadius: 14, padding: 16, marginBottom: 16 },
   texto: { fontSize: 15, fontWeight: "bold" },
-  id: { fontSize: 11, fontWeight: "bold" },
+  linha: { flexDirection: "row", justifyContent: "space-between" },
+  data: { fontSize: 12, color: paleta.textoPreco, marginTop: 4 },
 });

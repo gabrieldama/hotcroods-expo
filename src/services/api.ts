@@ -23,6 +23,8 @@ export type Pedido = {
   id: number;
   produtos: ItemPedido[];
   usuarioID: number;
+  dataPedido: string;
+  valorTotal: number | null;
 };
 
 async function pegar(caminho: string) {
@@ -72,10 +74,21 @@ export function criarPedido(usuarioId: number, produtos: { nome: string; quantid
   return enviar("POST", "/pedido", { usuarioId, produtos });
 }
 
+export function listarPedidos(): Promise<Pedido[]> {
+  return pegar("/pedido");
+}
+
 export function buscarPedido(id: string): Promise<Pedido> {
   return pegar("/pedido/" + id);
 }
 
 export function formatarPreco(valor: number) {
   return "R$ " + Number(valor).toFixed(2);
+}
+
+export function formatarData(data: string) {
+  if (!data) return "";
+  const [dia, hora] = data.split("T");
+  const [ano, mes, d] = dia.split("-");
+  return `${d}/${mes}/${ano} às ${hora.slice(0, 5)}`;
 }
