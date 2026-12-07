@@ -1,7 +1,7 @@
 import { Botao } from "@/components/Botao";
 import { Campo } from "@/components/Campo";
 import { estilosAuth as s } from "@/components/estilosAuth";
-import { cadastrar } from "@/services/api";
+import { cadastrar, mensagemDeErro } from "@/services/api";
 import { Link, router } from "expo-router";
 import { useState } from "react";
 import { Image, ScrollView, Text } from "react-native";
@@ -23,7 +23,7 @@ export default function Cadastro() {
       toast.success("Conta criada. Agora faça login.");
       router.replace("/login");
     } catch (erro) {
-      toast.error("Não foi possível criar a conta. CPF ou e-mail já usados?");
+      toast.error(mensagemDeErro(erro, "Não foi possível criar a conta. CPF ou e-mail já usados?"));
     }
   }
 

@@ -3,7 +3,7 @@ import { Cabecalho } from "@/components/Cabecalho";
 import { paleta } from "@/constants/paleta";
 import { itensDoCarrinho, limparCarrinho, totalDoCarrinho } from "@/data/carrinho";
 import { pegarUsuario } from "@/data/sessao";
-import { criarPedido, formatarPreco } from "@/services/api";
+import { criarPedido, formatarPreco, mensagemDeErro } from "@/services/api";
 import { router } from "expo-router";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import { toast } from "sonner-native";
@@ -29,12 +29,7 @@ export default function Checkout() {
       router.dismissAll();
       router.replace("/pedidos");
     } catch (e) {
-      const mensagem = (e as Error).message;
-      if (mensagem.startsWith("Erro")) {
-        toast.error("Não foi possível fazer o pedido. Tente novamente.");
-      } else {
-        toast.error(mensagem);
-      }
+      toast.error(mensagemDeErro(e, "Não foi possível fazer o pedido. Tente novamente."));
     }
   }
 

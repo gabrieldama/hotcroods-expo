@@ -2,7 +2,7 @@ import { Botao } from "@/components/Botao";
 import { Campo } from "@/components/Campo";
 import { paleta } from "@/constants/paleta";
 import { pegarUsuario, salvarUsuario } from "@/data/sessao";
-import { atualizarUsuario } from "@/services/api";
+import { atualizarUsuario, mensagemDeErro } from "@/services/api";
 import { router } from "expo-router";
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
@@ -26,7 +26,7 @@ export default function Perfil() {
       salvarUsuario({ ...usuario, ...atualizado });
       toast.success("Dados salvos!");
     } catch (erro) {
-      toast.error("Não foi possível salvar.");
+      toast.error(mensagemDeErro(erro, "Não foi possível salvar."));
     }
   }
 

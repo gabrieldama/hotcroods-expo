@@ -40,9 +40,27 @@ async function enviar(metodo: "POST" | "PUT", caminho: string, dados: object) {
     body: JSON.stringify(dados),
   });
   const texto = await resposta.text();
-  const json = texto ? JSON.parse(texto) : null;
-  if (!resposta.ok) throw new Error(json?.erro ?? "Erro " + resposta.status);
+  let json = null;
+  try {
+    json = texto ? JSON.parse(texto) : null;
+  } catch (e) {
+    json = null;
+  }
+  if (!resposta.ok) {
+    if (json?.erro) throw new Error(json.erro);
+    if (json && typeof json === "object") throw new Error(Object.values(json).join("\n"));
+    throw new Error("Erro " + resposta.status);
+  }
   return json;
+}
+
+export function mensagemDeErro(erro: unknown, padrao: string) {
+  const mensagem = (erro as Error)?.message ?? "";
+  if (!mensagem || mensagem.startsWith("Erro ")) return padrao;
+  if (mensagem.includes("fetch") || mensagem.includes("Network")) {
+    return "Não foi possível conectar ao servidor.";
+  }
+  return mensagem;
 }
 
 export function listarProdutos(categoria: string): Promise<Produto[]> {

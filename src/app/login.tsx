@@ -2,7 +2,7 @@ import { Botao } from "@/components/Botao";
 import { Campo } from "@/components/Campo";
 import { estilosAuth as s } from "@/components/estilosAuth";
 import { salvarUsuario } from "@/data/sessao";
-import { login } from "@/services/api";
+import { login, mensagemDeErro } from "@/services/api";
 import { Link, router } from "expo-router";
 import { useState } from "react";
 import { Image, ScrollView, Text } from "react-native";
@@ -22,7 +22,7 @@ export default function Login() {
       salvarUsuario(usuario);
       router.replace("/inicio");
     } catch (e) {
-      toast.error("E-mail ou senha inválidos.");
+      toast.error(mensagemDeErro(e, "E-mail ou senha inválidos."));
     }
   }
 

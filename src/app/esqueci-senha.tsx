@@ -1,7 +1,7 @@
 import { Botao } from "@/components/Botao";
 import { Campo } from "@/components/Campo";
 import { estilosAuth as s } from "@/components/estilosAuth";
-import { esqueceuSenha } from "@/services/api";
+import { esqueceuSenha, mensagemDeErro } from "@/services/api";
 import { Link, router } from "expo-router";
 import { useState } from "react";
 import { Image, ScrollView, Text } from "react-native";
@@ -21,7 +21,7 @@ export default function EsqueciSenha() {
       toast.success("Senha alterada.");
       router.back();
     } catch (erro) {
-      toast.error("E-mail não encontrado.");
+      toast.error(mensagemDeErro(erro, "E-mail não encontrado."));
     }
   }
 
